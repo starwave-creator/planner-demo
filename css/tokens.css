@@ -1,0 +1,99 @@
+/* planner · tokens de diseño (fuente única de verdad; la lee scripts/contraste.mjs).
+   Colores en oklch(). Fondo negro neutro (croma 0) y superficies en grises neutros apenas más claros.
+   Los carriles salen de un solo punto de partida (--h0) con desfases de matiz y luz.
+   No uses var() de var() fuera de estos patrones: el script de contraste resuelve var() y calc() simples. */
+@layer tokens, base, componentes, vistas, utilidades;
+
+@layer tokens {
+  :root {
+    color-scheme: dark;
+
+    /* Neutros sin tinte: fondo casi negro (L 0,08) y superficies grises (croma 0) */
+    --sup-0: oklch(0.08 0 0);
+    --sup-1: oklch(0.155 0 0);
+    --sup-2: oklch(0.205 0 0);
+    --sup-3: oklch(0.255 0 0);
+    --texto: oklch(0.96 0 0);
+    --texto-2: oklch(0.84 0 0);
+    --texto-3: oklch(0.73 0 0);
+    --borde: oklch(0.3 0 0);
+    --borde-control: oklch(0.62 0 0);
+    --foco: oklch(0.95 0.09 100);
+    --primario: oklch(0.93 0 0);
+    --sobre-primario: oklch(0.12 0 0);
+
+    /* Estados (el rojo de la marca se reserva para lo urgente y las fechas fijas) */
+    --rojo: oklch(0.7 0.19 25);
+    --rojo-fondo: oklch(0.27 0.08 25);
+    --rojo-marca: oklch(0.6 0.22 27);
+    --ambar: oklch(0.84 0.15 80);
+    --ambar-fondo: oklch(0.28 0.06 80);
+    --verde: oklch(0.8 0.16 148);
+    --verde-fondo: oklch(0.27 0.06 148);
+
+    /* Carriles: un solo punto de partida (--h0) */
+    --h0: 295;
+    --carril-c: 0.14;
+    --carril-videos: oklch(0.74 var(--carril-c) var(--h0));
+    --carril-web: oklch(0.76 calc(var(--carril-c) - 0.01) calc(var(--h0) - 75)); /* −0,01 de croma: dentro de sRGB */
+    --carril-modelo: oklch(0.85 var(--carril-c) calc(var(--h0) - 115));
+    --carril-infra: oklch(0.7 var(--carril-c) calc(var(--h0) - 35));
+    --carril-nuevos: oklch(0.78 var(--carril-c) calc(var(--h0) + 40));
+    --carril-sin: oklch(0.74 0 0);
+
+    /* Pilares: paleta cerrada de 8 colores (ronda 3), distintos entre sí, de los carriles y de los estados
+       (distancia OKLab ≥ 0,08) y con texto oscuro AA encima (carteles). Cada pilar elige uno en Ajustes.
+       Los tres primeros son los colores de siempre de ML, Estadística y Probabilidad. */
+    --pilar-lima: oklch(0.9 0.16 115);
+    --pilar-cobre: oklch(0.68 0.12 48);
+    --pilar-rosa: oklch(0.93 0.05 330);
+    --pilar-celeste: oklch(0.9 0.07 215);
+    --pilar-crema: oklch(0.95 0.06 95);
+    --pilar-violeta: oklch(0.62 0.2 300);
+    --pilar-pino: oklch(0.6 0.15 150);
+    --pilar-salmon: oklch(0.84 0.08 20);
+    --pilar-sin: oklch(0.7 0 0);
+    /* Nombres de antes (los usan otras pantallas) */
+    --pilar-ml: var(--pilar-lima);
+    --pilar-estadistica: var(--pilar-cobre);
+    --pilar-probabilidad: var(--pilar-rosa);
+
+    /* Tipografía (fluida, en rem; nada en px) */
+    --fuente-texto: 'Geist', system-ui, 'Segoe UI', sans-serif;
+    --fuente-mono: 'JetBrains Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace;
+    --t-xs: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+    --t-s: clamp(0.8125rem, 0.78rem + 0.15vw, 0.875rem);
+    --t-m: clamp(0.9375rem, 0.9rem + 0.18vw, 1rem);
+    --t-l: clamp(1.125rem, 1.05rem + 0.35vw, 1.3125rem);
+    --t-xl: clamp(1.4rem, 1.2rem + 0.9vw, 1.9rem);
+    --t-xxl: clamp(1.9rem, 1.5rem + 1.8vw, 2.9rem);
+    --interlineado: 1.5;
+    --espaciado-etiqueta: 0.06em;
+
+    /* Espacio (fluido) */
+    --e-1: clamp(0.25rem, 0.22rem + 0.1vw, 0.3rem);
+    --e-2: clamp(0.5rem, 0.45rem + 0.2vw, 0.6rem);
+    --e-3: clamp(0.75rem, 0.68rem + 0.3vw, 0.9rem);
+    --e-4: clamp(1rem, 0.9rem + 0.45vw, 1.25rem);
+    --e-5: clamp(1.5rem, 1.3rem + 0.8vw, 2rem);
+    --e-6: clamp(2rem, 1.7rem + 1.3vw, 3rem);
+
+    /* Radios, sombras, movimiento */
+    --r-1: 0.375rem;
+    --r-2: 0.75rem;
+    --r-3: 1.25rem;
+    --r-pastilla: 999rem;
+    --sombra-1: 0 0.0625rem 0 oklch(1 0 0 / 0.04) inset, 0 0.5rem 1.5rem oklch(0 0 0 / 0.4);
+    --sombra-2: 0 0.0625rem 0 oklch(1 0 0 / 0.06) inset, 0 1rem 2.5rem oklch(0 0 0 / 0.55);
+    --mov-rapido: 140ms;
+    --mov-medio: 260ms;
+    --mov-lento: 520ms;
+    --curva: cubic-bezier(0.2, 0.7, 0.2, 1);
+
+    /* Objetivos táctiles y alto único de los controles de formulario */
+    --objetivo-min: 1.5rem;   /* 24 px: mínimo WCAG 2.5.8 */
+    --objetivo: 2.75rem;      /* 44 px: meta en controles principales */
+    --control-alto: 2.75rem;  /* un solo alto para cuadros, desplegables y botones de formulario */
+    --barra-alto: 3.5rem;
+  }
+}

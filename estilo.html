@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="es-PE">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Guía de estilo · Planner</title>
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="icono.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/app.css">
+  <script type="module" src="js/estilo.mjs"></script>
+</head>
+<body>
+  <main class="principal" id="contenido">
+    <header class="cabecera-vista">
+      <div class="pila">
+        <h1>Guía de estilo</h1>
+        <p>Tokens, colores, etiquetas, tipografía y componentes del planner. Todo sale de <code>web/css/tokens.css</code>.</p>
+      </div>
+      <div class="acciones-vista"><a class="boton" href="/">Volver al planner</a></div>
+    </header>
+
+    <section class="tarjeta pila" aria-labelledby="c-t">
+      <h2 id="c-t">Carriles: color, forma y nombre</h2>
+      <p class="segundo">Los cinco matices salen de un solo punto de partida (<code>--h0: 295</code>) con desfases de matiz y de luz. El color nunca va solo: cada carril tiene su forma.</p>
+      <div class="muestras">
+        <div class="muestra-color" data-carril="videos"><div class="m-videos"></div><p><svg class="icono" aria-hidden="true"><use href="#i-videos"/></svg> Videos · círculo<br>oklch(0.74 0.14 295)</p></div>
+        <div class="muestra-color" data-carril="web"><div class="m-web"></div><p><svg class="icono" aria-hidden="true"><use href="#i-web"/></svg> Web · cuadrado<br>oklch(0.76 0.13 220)</p></div>
+        <div class="muestra-color" data-carril="modelo"><div class="m-modelo"></div><p><svg class="icono" aria-hidden="true"><use href="#i-modelo"/></svg> Modelos · rombo<br>oklch(0.85 0.14 180)</p></div>
+        <div class="muestra-color" data-carril="infra"><div class="m-infra"></div><p><svg class="icono" aria-hidden="true"><use href="#i-infra"/></svg> Infraestructura · hexágono<br>oklch(0.70 0.14 260)</p></div>
+        <div class="muestra-color" data-carril="nuevos"><div class="m-nuevos"></div><p><svg class="icono" aria-hidden="true"><use href="#i-nuevos"/></svg> Proyectos · triángulo<br>oklch(0.78 0.14 335)</p></div>
+      </div>
+    </section>
+
+    <section class="tarjeta pila" aria-labelledby="pi-t">
+      <h2 id="pi-t">Pilares del grafo: color y forma</h2>
+      <p class="segundo">Tres matices distintos entre sí y de los carriles y estados. Cada pilar tiene además su forma.</p>
+      <div class="muestras">
+        <div class="muestra-color"><div class="m-ml"></div><p>ML · círculo<br>oklch(0.90 0.16 115)</p></div>
+        <div class="muestra-color"><div class="m-estadistica"></div><p>Estadística · cuadrado<br>oklch(0.68 0.12 48)</p></div>
+        <div class="muestra-color"><div class="m-probabilidad"></div><p>Probabilidad · triángulo<br>oklch(0.93 0.05 330)</p></div>
+      </div>
+    </section>
+
+    <section class="tarjeta pila" aria-labelledby="e-t">
+      <h2 id="e-t">Estados y neutros</h2>
+      <p class="segundo">El rojo de la marca se reserva para lo urgente y las fechas fijas. Ámbar = atención. Verde = ok.</p>
+      <div class="muestras">
+        <div class="muestra-color"><div class="m-rojo"></div><p>--rojo (urgente, fecha fija)</p></div>
+        <div class="muestra-color"><div class="m-rojo-marca"></div><p>--rojo-marca (marca, solo el punto)</p></div>
+        <div class="muestra-color"><div class="m-ambar"></div><p>--ambar (atención)</p></div>
+        <div class="muestra-color"><div class="m-verde"></div><p>--verde (ok)</p></div>
+        <div class="muestra-color"><div class="m-foco"></div><p>--foco (anillo de foco)</p></div>
+        <div class="muestra-color"><div class="m-sup-0"></div><p>--sup-0 (fondo)</p></div>
+        <div class="muestra-color"><div class="m-sup-1"></div><p>--sup-1 (tarjetas)</p></div>
+        <div class="muestra-color"><div class="m-sup-2"></div><p>--sup-2 (elevado)</p></div>
+        <div class="muestra-color"><div class="m-sup-3"></div><p>--sup-3 (controles)</p></div>
+        <div class="muestra-color"><div class="m-texto"></div><p>--texto</p></div>
+        <div class="muestra-color"><div class="m-texto-2"></div><p>--texto-2</p></div>
+        <div class="muestra-color"><div class="m-texto-3"></div><p>--texto-3</p></div>
+        <div class="muestra-color"><div class="m-borde-control"></div><p>--borde-control (≥ 3:1)</p></div>
+      </div>
+    </section>
+
+    <section class="tarjeta pila" aria-labelledby="et-t">
+      <h2 id="et-t">Etiquetas de estado</h2>
+      <p class="segundo">El texto se guarda normal («Riesgo medio»); el CSS lo muestra en mayúsculas, monoespaciado y con 0,06em de espaciado. Solo para etiquetas de 1 o 2 palabras.</p>
+      <div class="fila">
+        <span class="etiqueta" data-nivel="1"><svg class="icono" aria-hidden="true"><use href="#i-seguro"/></svg>Seguro<span class="barras" aria-hidden="true"><i class="on"></i><i></i><i></i></span></span>
+        <span class="etiqueta" data-nivel="2"><svg class="icono" aria-hidden="true"><use href="#i-medio"/></svg>Riesgo medio<span class="barras" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i></span></span>
+        <span class="etiqueta" data-nivel="3"><svg class="icono" aria-hidden="true"><use href="#i-alto"/></svg>Riesgo alto<span class="barras" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i></span></span>
+        <span class="etiqueta" data-nivel="4"><svg class="icono" aria-hidden="true"><use href="#i-critico"/></svg>Crítico<span class="barras" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i></span></span>
+      </div>
+      <div class="fila">
+        <span class="etiqueta" data-tipo="estado" data-estado="idea">Idea</span>
+        <span class="etiqueta" data-tipo="estado" data-estado="por hacer">Por hacer</span>
+        <span class="etiqueta" data-tipo="estado" data-estado="en curso">En curso</span>
+        <span class="etiqueta" data-tipo="estado" data-estado="bloqueado">Bloqueado</span>
+        <span class="etiqueta" data-tipo="estado" data-estado="hecho">Hecho</span>
+        <span class="etiqueta" data-tipo="pendiente">Pendiente</span>
+        <span class="etiqueta" data-tipo="tentativo">Tentativo</span>
+        <span class="etiqueta" data-tipo="falta">Falta</span>
+        <span class="etiqueta" data-tipo="fija">Fecha fija</span>
+      </div>
+    </section>
+
+    <section class="tarjeta pila" aria-labelledby="t-t">
+      <h2 id="t-t">Tipografía</h2>
+      <p class="segundo">Texto: Geist (OFL, local). Etiquetas y cifras: JetBrains Mono (OFL, local). Tamaños fluidos con <code>clamp()</code>, en rem.</p>
+      <h1>Título 1 · Hoy toca esto</h1>
+      <h2>Título 2 · Tablero por carril</h2>
+      <h3>Título 3 · Etapas</h3>
+      <p>Texto corrido en español de Perú, frases cortas. El texto corrido nunca va en mayúsculas.</p>
+      <p class="mono">JetBrains Mono · 0123456789 · 4,5:1 · 2026-11-29T15:00-05:00</p>
+    </section>
+
+    <section class="tarjeta pila" aria-labelledby="b-t">
+      <h2 id="b-t">Botones y campos</h2>
+      <div class="fila">
+        <button class="boton primario" type="button">Principal</button>
+        <button class="boton" type="button">Normal</button>
+        <button class="boton fantasma" type="button">Fantasma</button>
+        <button class="boton peligro" type="button">Peligro</button>
+        <button class="boton chico" type="button">Chico (≥ 24 px)</button>
+      </div>
+      <div class="rejilla-campos">
+        <label class="campo"><span class="campo-etiqueta">Campo de texto</span><input type="text" value="Ejemplo"><small class="campo-ayuda">Ayuda: ocupa su fila aunque esté vacía.</small></label>
+        <label class="campo"><span class="campo-etiqueta">Selección</span><select><option>Infraestructura</option></select><small class="campo-ayuda" aria-hidden="true"></small></label>
+        <label class="campo"><span class="campo-etiqueta">Fecha</span><input type="date" value="2026-11-29"><small class="campo-ayuda" aria-hidden="true"></small></label>
+      </div>
+      <label class="casilla"><input type="checkbox" checked><span>Casilla marcada (el texto no se tacha)</span></label>
+    </section>
+
+    <section class="pila" aria-labelledby="p-t">
+      <h2 id="p-t">Pieza y línea de etapas</h2>
+      <div class="carriles">
+        <article class="pieza" data-carril="videos" data-estado="en curso">
+          <div class="pieza-cab"><span class="id">V-00</span><span class="etiqueta" data-tipo="estado" data-estado="en curso">En curso</span></div>
+          <strong class="pieza-titulo">Ejemplo de video con un título largo que se corta en dos líneas con puntos suspensivos</strong>
+          <ol class="etapas" aria-label="Etapas: 3 de 6 hechas">
+            <li data-estado="hecha"></li><li data-estado="hecha"></li><li data-estado="hecha"></li><li data-estado="en curso"></li><li data-estado="sin empezar"></li><li data-estado="sin empezar"></li>
+          </ol>
+          <div class="pieza-pie"><span class="pieza-linea">30 nov · 2,5 h estimadas</span></div>
+        </article>
+        <article class="pieza" data-carril="modelo" data-estado="bloqueado">
+          <div class="pieza-cab"><span class="id">B-00</span><span class="etiqueta" data-tipo="estado" data-estado="bloqueado">Bloqueado</span></div>
+          <strong class="pieza-titulo">Pieza bloqueada (rayado)</strong>
+        </article>
+      </div>
+    </section>
+
+    <section class="pila" aria-labelledby="a-t">
+      <h2 id="a-t">Avisos</h2>
+      <ul class="alertas">
+        <li class="alerta" data-nivel="alto"><svg class="icono" aria-hidden="true"><use href="#i-alto"/></svg><p>Alto o crítico: rojo.</p></li>
+        <li class="alerta" data-nivel="medio"><svg class="icono" aria-hidden="true"><use href="#i-aviso"/></svg><p>Medio: ámbar.</p></li>
+        <li class="alerta" data-nivel="bajo"><svg class="icono" aria-hidden="true"><use href="#i-seguro"/></svg><p>Bajo: neutro.</p></li>
+      </ul>
+    </section>
+  </main>
+</body>
+</html>
